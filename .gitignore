@@ -1,0 +1,28 @@
+# Fichiers Python
+__pycache__/
+*.py[cod]
+*.sqlite3
+
+# Environnement virtuel
+venv/
+env/
+
+# Fichiers Django
+*.log
+*.pot
+*.pyc
+staticfiles/
+media/
+db.sqlite3
+
+# Config locale
+*.env
+*.local
+.idea/
+.vscode/
+
+# Rapports et résultats
+results/
+*.json
+*.html
+*.pdf
