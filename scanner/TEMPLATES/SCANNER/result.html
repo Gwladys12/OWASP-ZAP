@@ -1,0 +1,53 @@
+{% extends "scanner/base.html" %}
+{% block title %}Résultats du scan{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="text-success mb-3">✅ Analyse terminée</h2>
+    <p><strong>ID du scan :</strong> {{ result.run_id }}</p>
+    <p><strong>Fichier rapport :</strong> {{ result.output_path }}</p>
+
+    <hr />
+    <h4 class="mt-4 text-primary">Résumé des vulnérabilités détectées</h4>
+    {% if result.summary.vulnerabilities %}
+      <table class="table table-striped mt-3">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Description</th>
+            <th>Criticité</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for vuln in result.summary.vulnerabilities %}
+          <tr>
+            <td>{{ vuln.type }}</td>
+            <td>{{ vuln.description }}</td>
+            <td>
+              {% if vuln.severity == "High" %}
+                <span class="badge bg-danger">Haute</span>
+              {% elif vuln.severity == "Medium" %}
+                <span class="badge bg-warning text-dark">Moyenne</span>
+              {% else %}
+                <span class="badge bg-success">Faible</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="text-muted">Aucune vulnérabilité détectée 🎉</p>
+    {% endif %}
+
+    <div class="d-flex justify-content-between mt-4">
+      <a href="/" class="btn btn-secondary">↩️ Retour</a>
+      <div>
+        <a href="{% url 'export_report' result.run_id 'pdf' %}" class="btn btn-danger">📄 Exporter PDF</a>
+        <a href="{% url 'export_report' result.run_id 'html' %}" class="btn btn-primary">🌐 Exporter HTML</a>
+        <a href="{% url 'export_report' result.run_id 'docx' %}" class="btn btn-info">📝 Exporter Word</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

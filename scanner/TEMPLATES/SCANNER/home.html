@@ -1,0 +1,26 @@
+{% extends "scanner/base.html" %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block content %}
+  <div class="text-center mb-4">
+    <h1 class="fw-bold text-primary">OWASP ZAP Web Scanner</h1>
+    <p class="text-muted">Analyse les vulnérabilités OWASP Top 10 sur un site web</p>
+  </div>
+
+  <div class="card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+      <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="text-center mt-3">
+          <button type="submit" class="btn btn-primary w-100">🚀 Lancer le scan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <p class="text-center mt-3 text-danger small">
+    ⚠️ Ne scanne que les sites dont tu as l’autorisation.
+  </p>
+{% endblock %}
